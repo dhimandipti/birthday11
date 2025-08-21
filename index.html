@@ -54,7 +54,7 @@
                 <div class="btn">
                     <button id="btn__letter">
                         <div class="mail">
-                            Click Here Mr. Bee (baundi ka laddu )
+                           Click Here Mr. Bee (baundi ka laddu )
                             <i class="fa-regular fa-envelope"></i>
                         </div>
                     </button>
@@ -64,8 +64,7 @@
             <div class="right">
                 <div class="box__account">
                     <div class="image">
-                        <img src="./images/pic2.jpg" alt="">   
-                        <!-- this is for image -->
+                    <img src="./images/pic2.jpg" alt="">
                     </div>
                     <div class="name">
                         <i class="fa-solid fa-heart"></i>
@@ -128,7 +127,7 @@
             <div class="boxMail-container">
                 <div class="card1">
                     <div class="userImg">
-                        <img src="images/pic2.jpg" alt="">
+                     <img src="images/pic2.jpg" alt="">
                     </div>
                     <h4 class="username">To: Mr. Bee 💖<span class="underline"></span></h4>
 
@@ -137,7 +136,7 @@
                         <img src="cute1.png" alt="">
                     </div>
                 </div>
-             <div class="card2">
+                <div class="card2">
     <div class="card2-content">
         <h3>To You!</h3>
         <p>
@@ -150,7 +149,6 @@
         </div>
     </div>
 </div>
-
                 </div>
             </div>
         </div>
@@ -159,7 +157,7 @@
 </body>
 <!-- <script>
     let datetxt = "22 Aug";
-    let datatxtletter = "Happiest birthday, Mr. Bee! 🐝With time, we’ve become more than just friends—you’ve become my favorite part of the day. Every time we talk, and every time that notification pops up, it brings an instant smile to my face. Sending you virtual hugs and lots of love 🫶🫶And haan… jis din cat ki bak-bak se preshan ho jao na, toh bhi koi fayda nahi… kyunki ab toh yeh puri life sunni padegi 🤭😅💕";
+    let datatxtletter = "Happiest birthday, Mr. Bee! 🐝<br/> With time, we’ve become more than just friends—you’ve become my favorite part of the day. Every time we talk, and every time that notification pops up, it brings an instant smile to my face. Sending you virtual hugs and lots of love 🫶🫶<br/> And haan… jis din cat ki bak-bak se preshan ho jao na, toh bhi koi fayda nahi… kyunki ab toh yeh puri life sunni padegi 🤭😅 ";
     let titleLetter = "To you";
     let charArrDate = datetxt.split('');
     let charArrDateLetter = datatxtletter.split('');
@@ -257,47 +255,77 @@
     close.addEventListener('click', function () {
         boxmail.classList.remove('active')
     })
-   
 </script> -->
-
 <script>
-    // --- Birthday Date Animation ---
-    const datetxt = "22 Aug";
-    const charArrDate = datetxt.split('');
-    let currentIndex = 0;
-    const date__of__birth = document.querySelector(".date__of__birth span");
+  // -------------------------------
+  // Birthday Date Animation
+  // -------------------------------
+  const datetxt = "22 Aug";
+  const charArrDate = datetxt.split('');
+  let currentIndex = 0;
+  const date__of__birth = document.querySelector(".date__of__birth span");
 
-    setTimeout(function () {
-        const timeDatetxt = setInterval(function () {
-            if (currentIndex < charArrDate.length) {
-                date__of__birth.textContent += charArrDate[currentIndex];
-                currentIndex++;
-            } else {
-                let starLeft = document.createElement("i");
-                starLeft.className = "fa-solid fa-star";
-                document.querySelector(".date__of__birth").prepend(starLeft);
+  setTimeout(() => {
+    const timeDatetxt = setInterval(() => {
+      if (currentIndex < charArrDate.length) {
+        date__of__birth.textContent += charArrDate[currentIndex];
+        currentIndex++;
+      } else {
+        // Add stars before and after date
+        const starLeft = document.createElement("i");
+        starLeft.className = "fa-solid fa-star";
+        document.querySelector(".date__of__birth").prepend(starLeft);
 
-                let starRight = starLeft.cloneNode(true);
-                document.querySelector(".date__of__birth").appendChild(starRight);
+        const starRight = starLeft.cloneNode(true);
+        document.querySelector(".date__of__birth").appendChild(starRight);
 
-                clearInterval(timeDatetxt);
-            }
-        }, 100);
-    }, 12000);
+        clearInterval(timeDatetxt);
+      }
+    }, 100);
+  }, 12000);
 
 
-    // --- Mailbox Open / Close ---
-    const mailBox = document.querySelector('#btn__letter'); 
-    const boxmail = document.querySelector('.boxMail');
-    const closeBtn = document.querySelector('.fa-xmark');
+  // -------------------------------
+  // Mailbox Open / Close
+  // -------------------------------
+  const mailBox = document.querySelector('#btn__letter'); 
+  const boxMail = document.querySelector('.boxMail'); 
+  const closeBtn = document.querySelector('.fa-xmark');
 
-    mailBox.addEventListener('click', () => {
-        boxmail.classList.add('active');
-    });
+  // Open mailbox on click
+  mailBox.addEventListener('click', () => {
+    boxMail.classList.add('active');
+  });
 
-    closeBtn.addEventListener('click', () => {
-        boxmail.classList.remove('active');
-    });
+  // Close mailbox on click
+  closeBtn.addEventListener('click', () => {
+    boxMail.classList.remove('active');
+  });
+
+
+  // -------------------------------
+  // Optional: Typewriter effect for letter content
+  // -------------------------------
+  const letterText = `Happiest birthday, Mr. Bee! 🐝
+With time, we’ve become more than just friends—you’ve become my favorite part of the day. Every time we talk, and every time that notification pops up, it brings an instant smile to my face. Sending you virtual hugs and lots of love 🫶🫶
+And haan… jis din cat ki bak-bak se preshan ho jao na, toh bhi koi fayda nahi… kyunki ab toh yeh puri life sunni padegi 🤭😅`;
+
+  const letterParagraph = document.querySelector('.card2-content p'); 
+  let letterIndex = 0;
+
+  mailBox.addEventListener('click', () => {
+    letterParagraph.textContent = ""; // reset
+    const interval = setInterval(() => {
+      if (letterIndex < letterText.length) {
+        letterParagraph.textContent += letterText[letterIndex];
+        letterIndex++;
+      } else {
+        clearInterval(interval);
+        letterIndex = 0; // reset for next open
+      }
+    }, 30); // typing speed
+  });
+
 </script>
 
 </html>
